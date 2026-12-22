@@ -1,3 +1,5 @@
+import "../../styles/ingestion-channel-guide.css";
+
 const CHANNELS = [
   { id: "text", label: "Paste context", detail: "Start with one definition, decision, policy, or operating note.", badge: "Fastest" },
   { id: "files", label: "Files", detail: "Select multiple supported documents and inspect one batch manifest.", badge: "Batch" },
