@@ -180,10 +180,13 @@ jobs:
           NODE
 
       - name: Validate deployment topologies
+        env:
+          UKB_POSTGRES_PASSWORD: ci-only-password
         run: |
-          cp -n .env.example .env || true
+          cp .env.example .env
+          cp deploy/prod.env.example deploy/.env
           docker compose config > /tmp/local-compose.yml
-          docker compose -f deploy/docker-compose.prod.yml config > /tmp/production-compose.yml
+          docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env config > /tmp/production-compose.yml
           docker compose -f deploy/docker-compose.mcp.yml config > /tmp/mcp-compose.yml
 
       - name: Create validation manifest
