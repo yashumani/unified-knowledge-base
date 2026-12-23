@@ -69,6 +69,13 @@ function nowIso(): string {
   return new Date().toISOString();
 }
 
+function initialSourceMode(): IngestionSourceMode {
+  if (typeof window === "undefined") return "files";
+  const requested = new URLSearchParams(window.location.search).get("source");
+  const match = SOURCE_METHODS.find((item) => item.id === requested);
+  return match ? match.id : "files";
+}
+
 export function IngestionStudio({
   demoMode,
   onSubmitContext,
@@ -79,7 +86,7 @@ export function IngestionStudio({
   onCompleted: () => void;
 }) {
   const [studioStep, setStudioStep] = useState<StudioStep>("source");
-  const [method, setMethod] = useState<IngestionSourceMode>("files");
+  const [method, setMethod] = useState<IngestionSourceMode>(initialSourceMode);
   const [title, setTitle] = useState("Support Operations Knowledge Batch");
   const [domain, setDomain] = useState("support");
   const [owner, setOwner] = useState("Support Operations");
@@ -417,7 +424,7 @@ export function IngestionStudio({
   }
 
   return (
-    <div className="ingestion-studio" data-studio-step={studioStep}>
+    <div className="ingestion-studio" id="ingestion-studio" data-studio-step={studioStep}>
       <nav className="studio-stepper" aria-label="Ingestion studio progress">
         {STUDIO_STEPS.map((item, index) => {
           const current = item.id === studioStep;

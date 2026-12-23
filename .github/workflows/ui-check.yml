@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     name: Type-check, render, and test OpenWebUI-adapted AI Brain
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
