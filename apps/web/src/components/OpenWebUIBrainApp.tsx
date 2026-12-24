@@ -18,6 +18,7 @@ import { EnrichStep } from "./steps/EnrichStep";
 import { PublishStep } from "./steps/PublishStep";
 import { ReviewStep } from "./steps/ReviewStep";
 import { IngestionStudio } from "./workspace/IngestionStudio";
+import { IngestionChannelGuide } from "./workspace/IngestionChannelGuide";
 
 export type BrainSection =
   | "chat"
@@ -793,7 +794,10 @@ function WorkspaceSurface({
       </header>
       <div className="owui-surface-body">
         {section === "sources" && (
-          <IngestionStudio demoMode={brain.demoMode} onSubmitContext={brain.submitContext} onCompleted={() => onNavigate("enrich")} />
+          <>
+            <IngestionChannelGuide />
+            <IngestionStudio demoMode={brain.demoMode} onSubmitContext={brain.submitContext} onCompleted={() => onNavigate("enrich")} />
+          </>
         )}
         {section === "enrich" && (
           <EnrichStep items={brain.reviewItems} aiStatus={brain.aiStatus} onEnrich={onRunEnrichment} enrichingId={enrichingId} demoMode={brain.demoMode} />

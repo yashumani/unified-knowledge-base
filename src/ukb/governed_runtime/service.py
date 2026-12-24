@@ -204,7 +204,7 @@ class GovernedRuntimeService:
         try:
             allowed = self.application.access_policy.can_access(principal, source)
         except Exception:
-            allowed = True
+            allowed = False
         if not allowed:
             return {"error": "source_not_found", "source_id": source_id}
 
@@ -408,9 +408,8 @@ class GovernedRuntimeService:
     def _tenant_id(self, principal: Any) -> str:
         return str(getattr(principal, "tenant_id", None) or self.settings.default_tenant_id)
 
-    @staticmethod
-    def _object_tenant(value: Any) -> str:
-        return str(getattr(value, "tenant_id", None) or "default")
+    def _object_tenant(self, value: Any) -> str:
+        return str(getattr(value, "tenant_id", None) or self.settings.default_tenant_id)
 
     @staticmethod
     def _roles(principal: Any) -> set[str]:

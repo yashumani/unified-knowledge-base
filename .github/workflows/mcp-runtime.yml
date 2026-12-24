@@ -85,7 +85,9 @@ jobs:
           pytest -q tests/test_governed_runtime.py tests/test_mcp_governance.py
 
       - name: Validate Compose topology
-        run: docker compose -f deploy/docker-compose.mcp.yml config > /tmp/mcp-compose.yml
+        run: |
+          cp -n .env.example .env || true
+          docker compose -f deploy/docker-compose.mcp.yml config > /tmp/mcp-compose.yml
 
       - name: Start Streamable HTTP MCP server
         run: |
