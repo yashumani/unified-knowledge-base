@@ -266,7 +266,7 @@ function ConnectedCopilotGateway({ children }: { children: ReactNode }) {
 }
 
 async function waitForAssistantMessages(
-  agent: { messages: Array<{ role: string; content: unknown }> },
+  agent: { messages: ReadonlyArray<{ role: string; content?: unknown }> },
   startingMessageCount: number,
   timeoutMs = 5000
 ) {
